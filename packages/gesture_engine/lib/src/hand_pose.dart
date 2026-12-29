@@ -93,21 +93,29 @@ PoseClassification classifyPose(
   final indexTip = landmarks[HandLandmarkIndex.indexTip];
   final pinchRatio = thumbTip.distanceTo(indexTip) / handSize;
 
-  // Priority rule: evaluate fist strictly BEFORE pinch so curled fingers never trigger clicks.
-  if (extendedNonThumb.isEmpty && avgTipToWristRatio <= config.fistMaxAvgTipToWristRatio) {
+  // Priority rule: evaluate fist strictly BEFORE pinch so curled fingers never trigger clicks,
+  // while requiring thumb NOT extended so thumbs-up never triggers Close.
+  if (extendedNonThumb.isEmpty &&
+      !thumbExtended &&
+      avgTipToWristRatio <= config.fistMaxAvgTipToWristRatio) {
     return PoseClassification(
       pose: HandPose.fist,
       handSize: handSize,
       pinchRatio: pinchRatio,
       extendedNonThumbIndices: const <int>[],
-      thumbExtended: thumbExtended,
+      thumbExtended: false,
     );
   }
+
+  // If the user explicitly points with middle, ring, or pinky only, do not let
+  // the curled index finger resting near the thumb trigger a false pinch.
+  final isNonIndexSinglePointer = extendedNonThumb.length == 1 &&
+      extendedNonThumb.first != HandLandmarkIndex.indexTip;
 
   // Separate start and release thresholds prevent pinch chatter.
   final pinchThreshold =
       wasPinching ? config.pinchReleaseRatio : config.pinchStartRatio;
-  if (pinchRatio <= pinchThreshold) {
+  if (!isNonIndexSinglePointer && pinchRatio <= pinchThreshold) {
     return PoseClassification(
       pose: HandPose.pinch,
       handSize: handSize,

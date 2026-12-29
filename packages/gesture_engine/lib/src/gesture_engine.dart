@@ -284,8 +284,13 @@ class GestureEngine {
       _resetMotionFilters();
     }
 
+    final isNonIndexPointer = _stablePose == HandPose.cursor &&
+        classification.activeCursorFingerTip != null &&
+        classification.activeCursorFingerTip != HandLandmarkIndex.indexTip;
+
     final isCursorFrozen =
         !_isDragging &&
+        !isNonIndexPointer &&
         (_isPinching || classification.pinchRatio <= config.pinchFreezeRatio) &&
         _stablePose != HandPose.fist;
 
