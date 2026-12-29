@@ -47,7 +47,7 @@ Verified on 29 December 2026 against the Flutter release manifest, `pub.dev` API
 | 1 | `crypto` | `3.0.8` | Constant-time token comparison and HMAC/SHA helpers. |
 | 1 | `network_info_plus` | `8.2.2` | Assists local IP discovery alongside `dart:io` `NetworkInterface`. |
 | 2 | `androidx.camera:camera-*` | `1.7.0` (verified in Phase 2) | Native Kotlin CameraX capture pipeline (front/back, lifecycle-bound). |
-| 2 | `com.google.mediapipe:tasks-vision` | `1.5.0` | On-device single-hand 21-landmark detection in Kotlin. |
+| 2 | `com.google.mediapipe:tasks-vision` | `1.2.3` | Newest MediaPipe release supporting `minSdk 24` (Android 7.0+) on-device tracking. |
 | 2 | `permission_handler` | `13.1.1` | Explicit camera permission flow and denied/permanently-denied states. |
 | 2 | `wakelock_plus` | `1.8.2` | Keeps phone screen awake during active tracking. |
 | 3 | `win32` | `6.4.0` | Win32 `SendInput`, virtual-screen metrics, foreground window APIs. |

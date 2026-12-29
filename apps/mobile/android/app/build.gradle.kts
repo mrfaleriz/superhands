@@ -80,5 +80,6 @@ dependencies {
     implementation("androidx.camera:camera-camera2:1.7.0")
     implementation("androidx.camera:camera-lifecycle:1.7.0")
     implementation("androidx.camera:camera-view:1.7.0")
-    implementation("com.google.mediapipe:tasks-vision:1.5.0")
+    // 1.2.3 is the newest MediaPipe Tasks Vision release supporting minSdk 24 (Android 7.0).
+    implementation("com.google.mediapipe:tasks-vision:1.2.3")
 }
