@@ -9,13 +9,9 @@ abstract final class SuperHandsTheme {
   static ThemeData dark() {
     const colorScheme = ColorScheme.dark(
       primary: SuperHandsColors.accent,
-      onPrimary: SuperHandsColors.onAccent,
       secondary: SuperHandsColors.accent,
-      onSecondary: SuperHandsColors.onAccent,
-      surface: SuperHandsColors.card,
       surfaceContainerHighest: SuperHandsColors.surfaceElevated,
       error: SuperHandsColors.error,
-      onError: SuperHandsColors.background,
       outline: Colors.transparent,
       outlineVariant: Colors.transparent,
     );

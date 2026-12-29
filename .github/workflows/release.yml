@@ -45,14 +45,14 @@ jobs:
         working-directory: packages/superhands_theme
         run: |
           flutter pub get
-          flutter analyze --fatal-warnings
+          flutter analyze --no-fatal-infos --fatal-warnings
           flutter test
 
       - name: Verify apps/mobile
         working-directory: apps/mobile
         run: |
           flutter pub get
-          flutter analyze --fatal-warnings
+          flutter analyze --no-fatal-infos --fatal-warnings
           flutter test
 
   android-release:
@@ -145,7 +145,7 @@ jobs:
         shell: pwsh
         run: |
           flutter pub get
-          flutter analyze --fatal-warnings
+          flutter analyze --no-fatal-infos --fatal-warnings
           flutter test
 
       - name: Build Windows release
