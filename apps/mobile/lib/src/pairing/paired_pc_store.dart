@@ -3,7 +3,7 @@ import 'package:superhands_protocol/protocol.dart';
 
 /// Persists the paired PC record locally so the phone reconnects automatically.
 class PairedPcStore {
-  PairedPcStore({SharedPreferences? preferences}) : _preferences = preferences;
+  PairedPcStore({SharedPreferences? this._preferences});
 
   static const String _payloadKey = 'superhands_paired_pc_v1';
   static const String _lastIpKey = 'superhands_last_working_ip_v1';

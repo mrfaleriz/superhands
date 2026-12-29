@@ -71,7 +71,7 @@ class GlobalStopHotkey {
     final threadId = _workerThreadId;
     _workerThreadId = null;
     if (Platform.isWindows && threadId != null && threadId != 0) {
-      PostThreadMessage(threadId, WM_QUIT, WPARAM(0), LPARAM(0));
+      PostThreadMessage(threadId, WM_QUIT, const WPARAM(0), const LPARAM(0));
     }
     _receivePort?.close();
     _receivePort = null;

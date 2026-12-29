@@ -114,22 +114,20 @@ class DesktopWsServer extends DesktopServerController {
     PairingStore? pairingStore,
     NetworkDiscovery? networkDiscovery,
     InternetAddress? bindAddress,
-    int preferredPort = ProtocolConstants.defaultPort,
+    int this._preferredPort = ProtocolConstants.defaultPort,
     Duration? heartbeatCheckInterval,
     Duration? heartbeatTimeout,
-    Future<List<String>> Function()? ipProvider,
+    Future<List<String>> Function()? this._ipProvider,
     this.onAuthenticatedMessage,
     this.onClientConnected,
     this.onClientDisconnected,
   })  : _pairingStore = pairingStore ?? PairingStore(),
         _networkDiscovery = networkDiscovery ?? const NetworkDiscovery(),
         _bindAddress = bindAddress ?? InternetAddress.anyIPv4,
-        _preferredPort = preferredPort,
         _heartbeatCheckInterval =
             heartbeatCheckInterval ?? ProtocolConstants.heartbeatInterval,
         _heartbeatTimeout =
-            heartbeatTimeout ?? ProtocolConstants.heartbeatTimeout,
-        _ipProvider = ipProvider;
+            heartbeatTimeout ?? ProtocolConstants.heartbeatTimeout;
 
   final PairingStore _pairingStore;
   final NetworkDiscovery _networkDiscovery;
@@ -313,6 +311,8 @@ class DesktopWsServer extends DesktopServerController {
       return;
     }
 
+    // Stored in _socketSubscriptions and cancelled in _closeActiveClient / dispose.
+    // ignore: cancel_subscriptions
     final subscription = socket.listen(
       (Object? data) {
         unawaited(_handleSocketData(socket, remoteAddress, data));
@@ -388,7 +388,7 @@ class DesktopWsServer extends DesktopServerController {
         socket,
         code: 'BUSY',
         message: 'Another phone is already connected to this PC.',
-        wsCode: WebSocketStatus.tryAgainLater,
+        wsCode: 1013, // RFC 6455 Try Again Later
         countAsUnauthorized: false,
       );
       return;

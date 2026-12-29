@@ -170,7 +170,14 @@ void main() {
     bool? notifiedPaused;
     final bridge = DesktopControlBridge(
       backend: backend,
-      onStatusChanged: ({required bool paused}) => notifiedPaused = paused,
+      onStatusChanged: ({
+        required bool paused,
+        required bool youtubeMode,
+        required String foregroundTitle,
+        required bool textBoxFocused,
+      }) {
+        notifiedPaused = paused;
+      },
     );
     addTearDown(bridge.dispose);
 

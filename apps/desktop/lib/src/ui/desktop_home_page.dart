@@ -338,11 +338,9 @@ class _DesktopHomePageState extends State<DesktopHomePage> {
                   backgroundColor: Colors.white,
                   errorCorrectionLevel: QrErrorCorrectLevel.M,
                   eyeStyle: const QrEyeStyle(
-                    eyeShape: QrEyeShape.square,
                     color: Colors.black,
                   ),
                   dataModuleStyle: const QrDataModuleStyle(
-                    dataModuleShape: QrDataModuleShape.square,
                     color: Colors.black,
                   ),
                 ),
@@ -513,7 +511,7 @@ class _DetailRow extends StatelessWidget {
               ],
             ),
           ),
-          if (trailing != null) trailing!,
+          ?trailing,
           if (onCopy != null)
             IconButton(
               tooltip: 'Copy $label',

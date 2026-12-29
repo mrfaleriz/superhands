@@ -3,7 +3,7 @@ import 'package:superhands_protocol/protocol.dart';
 
 /// Persists the desktop pairing secret token across app restarts.
 class PairingStore {
-  PairingStore({SharedPreferences? preferences}) : _preferences = preferences;
+  PairingStore({SharedPreferences? this._preferences});
 
   static const String _tokenKey = 'superhands_pairing_token_v1';
 

@@ -303,7 +303,6 @@ void main() {
       final out = engine.processFrame(
         three(dy: -0.10 * i),
         timestampMs: i * 50,
-        youtubeMode: false,
       );
       expect(out.events, isEmpty);
     }
@@ -333,10 +332,10 @@ void main() {
 
     final outside = GestureEngine();
     for (var i = 0; i < 3; i++) {
-      outside.processFrame(thumb(), timestampMs: i * 33, youtubeMode: false);
+      outside.processFrame(thumb(), timestampMs: i * 33);
     }
     expect(
-      outside.processFrame(thumb(), timestampMs: 1200, youtubeMode: false).events,
+      outside.processFrame(thumb(), timestampMs: 1200).events,
       isEmpty,
     );
 

@@ -8,7 +8,6 @@ class NetworkDiscovery {
   Future<List<String>> listLocalIpv4Addresses() async {
     final interfaces = await NetworkInterface.list(
       type: InternetAddressType.IPv4,
-      includeLinkLocal: false,
     );
 
     final seen = <String>{};
