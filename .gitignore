@@ -1,0 +1,54 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
+# IntelliJ / Android Studio / VS Code
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+**/doc/api/
+**/*.g.dart
+**/*.freezed.dart
+pubspec.overrides.yaml
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Android signing & secrets (NEVER commit)
+*.jks
+*.keystore
+*.p12
+*.pem
+key.properties
+local.properties
+google-services.json
+.env
+.env.*
+
+# Windows build & installer artifacts
+dist/
+*.exe
+*.pdb
+*.lib
+*.obj
+
+# Gradle cache
+**/.gradle/
+**/captures/

@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android-debug:
+    name: Analyze, Test & Debug APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter 3.50.4
+        uses: subosito/flutter-action@v2.24.0
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+
+      - name: Verify packages/protocol
+        working-directory: packages/protocol
+        run: |
+          dart pub get
+          dart analyze --fatal-infos
+          dart test
+
+      - name: Verify packages/gesture_engine
+        working-directory: packages/gesture_engine
+        run: |
+          dart pub get
+          dart analyze --fatal-infos
+          dart test
+
+      - name: Verify packages/superhands_theme
+        working-directory: packages/superhands_theme
+        run: |
+          flutter pub get
+          flutter analyze --fatal-infos
+          flutter test
+
+      - name: Verify apps/mobile
+        working-directory: apps/mobile
+        run: |
+          flutter pub get
+          flutter analyze --fatal-infos
+          flutter test
+
+      - name: Build Android debug APK
+        working-directory: apps/mobile
+        run: flutter build apk --debug
+
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: superhands-android-debug
+          path: apps/mobile/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+
+  windows-build:
+    name: Analyze, Test & Windows Build
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Flutter 3.50.4
+        uses: subosito/flutter-action@v2.24.0
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+
+      - name: Verify apps/desktop
+        working-directory: apps/desktop
+        shell: pwsh
+        run: |
+          flutter pub get
+          flutter analyze --fatal-infos
+          flutter test
+
+      - name: Build Windows release
+        working-directory: apps/desktop
+        shell: pwsh
+        run: flutter build windows --release
+
+      - name: Upload Windows build artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: superhands-windows-release
+          path: apps/desktop/build/windows/x64/runner/Release
+          if-no-files-found: error

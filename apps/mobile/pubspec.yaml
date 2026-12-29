@@ -1,0 +1,45 @@
+name: superhands_mobile
+description: SuperHands Android companion app — watches one hand and controls a Windows PC over Wi-Fi.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  mobile_scanner: 7.5.1
+  package_info_plus: 10.2.2
+  permission_handler: 13.1.1
+  shared_preferences: 2.5.6
+  superhands_gesture_engine:
+    path: ../../packages/gesture_engine
+  superhands_protocol:
+    path: ../../packages/protocol
+  superhands_theme:
+    path: ../../packages/superhands_theme
+  wakelock_plus: 1.8.2
+  web_socket_channel: 3.0.3
+
+dev_dependencies:
+  flutter_lints: 6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/gestures/
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: packages/superhands_theme/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: packages/superhands_theme/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: packages/superhands_theme/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: packages/superhands_theme/fonts/Inter-Bold.ttf
+          weight: 700

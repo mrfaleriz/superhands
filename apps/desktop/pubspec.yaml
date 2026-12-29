@@ -1,0 +1,39 @@
+name: superhands_desktop
+description: SuperHands Windows receiver app — hosts local WebSocket server and applies SendInput actions.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
+
+dependencies:
+  ffi: 2.2.0
+  flutter:
+    sdk: flutter
+  qr_flutter: 4.1.0
+  shared_preferences: 2.5.6
+  superhands_protocol:
+    path: ../../packages/protocol
+  superhands_theme:
+    path: ../../packages/superhands_theme
+  win32: 6.4.0
+
+dev_dependencies:
+  flutter_lints: 6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: packages/superhands_theme/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: packages/superhands_theme/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: packages/superhands_theme/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: packages/superhands_theme/fonts/Inter-Bold.ttf
+          weight: 700
