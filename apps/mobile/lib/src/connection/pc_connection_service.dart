@@ -90,20 +90,17 @@ abstract class PcConnectionController extends ChangeNotifier {
 class PcConnectionService extends PcConnectionController {
   PcConnectionService({
     PairedPcStore? store,
-    Duration connectTimeout = const Duration(seconds: 3),
+    this._connectTimeout = const Duration(seconds: 3),
     Duration? heartbeatInterval,
     Duration? heartbeatTimeout,
-    Duration initialRetryDelay = const Duration(seconds: 1),
-    Duration maxRetryDelay = const Duration(seconds: 5),
+    this._initialRetryDelay = const Duration(seconds: 1),
+    this._maxRetryDelay = const Duration(seconds: 5),
     this.deviceName = 'Android Phone',
   })  : _store = store ?? PairedPcStore(),
-        _connectTimeout = connectTimeout,
         _heartbeatInterval =
             heartbeatInterval ?? ProtocolConstants.heartbeatInterval,
         _heartbeatTimeout =
-            heartbeatTimeout ?? ProtocolConstants.heartbeatTimeout,
-        _initialRetryDelay = initialRetryDelay,
-        _maxRetryDelay = maxRetryDelay;
+            heartbeatTimeout ?? ProtocolConstants.heartbeatTimeout;
 
   final PairedPcStore _store;
   final Duration _connectTimeout;

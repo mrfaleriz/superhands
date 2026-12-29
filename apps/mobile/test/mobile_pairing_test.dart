@@ -81,7 +81,7 @@ void main() {
 
     await service.pair(
       PairingPayload(
-        ips: <String>['127.0.0.1'],
+        ips: const <String>['127.0.0.1'],
         port: server.port,
         token: 'validTokenForTest12345',
         pcName: 'LAB-PC',
@@ -130,7 +130,7 @@ void main() {
 
     await service.pair(
       PairingPayload(
-        ips: <String>['127.0.0.1'],
+        ips: const <String>['127.0.0.1'],
         port: server.port,
         token: 'wrongTokenValue12345',
         pcName: 'LAB-PC',

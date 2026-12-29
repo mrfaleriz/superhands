@@ -2,7 +2,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Persists mobile cursor sensitivity, scroll speed, default camera, and guide flags.
 class ControlSettingsStore {
-  ControlSettingsStore({SharedPreferences? this._preferences});
+  ControlSettingsStore({this._preferences});
 
   static const String _sensitivityKey = 'superhands_sensitivity_v1';
   static const String _scrollSpeedKey = 'superhands_scroll_speed_v1';

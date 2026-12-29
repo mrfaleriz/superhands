@@ -7,7 +7,6 @@ import 'package:superhands_theme/superhands_theme.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../settings/control_settings_store.dart';
-import '../tracking/hand_landmark_frame.dart';
 import '../tracking/hand_landmark_painter.dart';
 import '../tracking/hand_tracking_service.dart';
 import 'gesture_guide_data.dart';
